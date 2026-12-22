@@ -1,0 +1,7 @@
+:root{--bg:#ffffff;--ln:#e7e2d6;--ac:#b8922f;--ac-d:#8a6a14;--soft:#f6f3ea;--display:"Rubik","Heebo",system-ui,sans-serif}
+header{background:radial-gradient(90% 160% at 85% 0%,#33270f 0%,rgba(51,39,15,0) 70%),#0f0d0a;border-bottom:1px solid #6b5524}
+header img{box-shadow:0 0 0 1px #6b5524}
+header b{font-weight:500;background:linear-gradient(135deg,#f4e2a6,#d8b45a 50%,#b48a26);-webkit-background-clip:text;background-clip:text;color:transparent}header span{color:#b9ad92}
+.tab,.card,.btn,.btn.sm,input,select{border-radius:6px}.tab.on{background:#141210;border-color:#141210;color:#f4e2a6}
+.btn{background:#141210;color:#f4e2a6}.btn.ghost{background:#fff;color:#141210;border-color:#141210}.btn.del{background:none;color:var(--bad)}
+.card h2{font-weight:700;font-size:19px}.sw input:checked+i{background:#141210}.bar{background:rgba(255,255,255,.95)}

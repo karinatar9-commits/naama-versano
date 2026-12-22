@@ -1,0 +1,75 @@
+/* Naama Versano — client booking page. Soft champagne and warm gold, light and easy on the eye; her black-and-gold
+   emblem is the one dark element. Gold is used for the name, the dividers and every primary action. */
+:root{
+  --bg:#fdfaf2; --card:#ffffff; --ink:#2a2318; --mu:#8a7c60; --ln:#ecdfbd;
+  --ac:#c19a3b; --ac-d:#8f6c17; --gold:#c9a548; --gold-hi:#8f6c17; --gold-lo:#d9c07a; --soft:#f8efd6;
+  --ok:#3f7d55; --bad:#b2452f; --r:12px;
+  --gold-grad:linear-gradient(135deg,#f6e7b4 0%,#dfc06a 50%,#c39a3a 100%);
+  --display:"Bellefair","Frank Ruhl Libre",serif; --body:"Assistant",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+}
+html{background:var(--bg)}
+body{font-family:var(--body);background:radial-gradient(120% 460px at 50% -120px,#f6e9c3 0%,rgba(246,233,195,0) 72%),var(--bg);background-repeat:no-repeat;color:var(--ink)}
+header{padding:34px 4px 22px}
+.brand{width:132px;height:132px;margin-bottom:16px;box-shadow:0 0 0 6px #fdfaf2,0 0 0 7px #d9c07a,0 16px 36px rgba(160,120,30,.22)}
+.logo{font-family:var(--display);font-weight:400;font-size:42px;letter-spacing:1px;line-height:1.05;background:linear-gradient(135deg,#b98f2c,#8f6c17 55%,#c9a548);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:5px;color:var(--mu);-webkit-text-fill-color:var(--mu);margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px}
+.logo small::before,.logo small::after{content:"";height:1px;width:44px;background:linear-gradient(90deg,transparent,var(--gold))}
+.logo small::before{transform:scaleX(-1)}
+.addr{color:var(--mu);font-size:13px;margin-top:10px}
+.steps{gap:8px;margin:2px 0 22px;justify-content:center}
+.steps i{flex:none;width:34px;height:2px;border-radius:0;background:var(--ln)}
+.steps i.on{background:var(--gold-grad)}
+h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;color:var(--ink);text-wrap:balance}
+.sub{color:var(--mu);font-size:15px}
+.cat{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:3px;color:var(--ac-d);margin:26px 2px 10px}
+.cat::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),transparent)}
+.svc{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:17px 16px;margin-bottom:8px;border-inline-start:3px solid var(--gold);box-shadow:0 1px 0 rgba(160,120,30,.06)}
+.svc:hover,.svc:focus-visible{border-color:var(--gold);background:#fffdf6}
+.svc b{font-size:18px;font-weight:700;color:var(--ink)}
+.svc span{color:var(--mu)}
+.svc em{color:var(--ac-d)}
+.svc .arr{color:var(--gold)}
+.chosen{background:var(--soft);border:1px solid var(--ln);border-radius:var(--r)}
+.link,.tlink{color:var(--gold-hi)}
+.day{background:var(--card);border:1px solid var(--ln);border-radius:10px;width:64px;padding:11px 0}
+.day b{font-family:var(--display);font-weight:400;font-size:26px}
+.day.on{background:var(--gold-grad);border-color:var(--gold);color:#2a2318}
+.day.on small,.day.on u{color:#5a4514}
+.part{color:var(--mu);letter-spacing:1px}
+.time{background:var(--card);border:1px solid var(--ln);border-radius:999px;color:var(--ink);font-weight:600}
+.time:hover{border-color:var(--gold)}
+.time.on{background:var(--gold-grad);border-color:var(--gold);color:#2a2318}
+label{color:var(--ink)}
+input[type=text],input[type=tel]{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);color:var(--ink)}
+input::placeholder{color:#b3a78c}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,165,72,.2)}
+.sum{background:var(--card);border:1px solid var(--ln);border-radius:var(--r)}
+.sum div span{color:var(--mu)}
+.bar{background:rgba(253,250,242,.94);border-top:1px solid var(--ln)}
+.btn{background:var(--gold-grad);color:#2a2318;border-radius:var(--r);letter-spacing:.3px;box-shadow:0 6px 18px rgba(160,120,30,.2)}
+.btn[disabled]{box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ac-d);border:1px solid var(--gold-lo);box-shadow:none}
+.btn.wa{background:#1faa59;color:#fff;box-shadow:none}
+.btn.danger{background:#fff;color:var(--bad);border:1px solid #e6c4bb;box-shadow:none}
+.btn[style*="#1e5ccf"]{color:#fff;box-shadow:none}
+.err{background:#fbe9e4;color:var(--bad);border:1px solid #f0cfc6}
+.spin{border-color:var(--ln);border-top-color:var(--gold)}
+.done{background:var(--gold-grad);color:#2a2318;box-shadow:0 0 0 6px #fdfaf2,0 0 0 7px #d9c07a}
+.done.x{background:#ece4d0;color:var(--mu)}
+.note{color:var(--mu)}
+.dep{background:var(--card);border:1px solid var(--gold-lo);border-radius:var(--r)}
+.paybtn{background:var(--card);color:var(--ink);border:1px solid var(--ln)}
+.paybtn.on{background:var(--gold-grad);border-color:var(--gold);color:#2a2318}
+.bitnum{background:var(--soft)}
+.chk input{accent-color:var(--gold)}
+.modal{background:rgba(42,35,24,.4)}
+.modal .sheet{background:#fff;border-radius:16px 16px 0 0}
+.modal .body h2{font-family:var(--display);font-weight:400;font-size:24px;color:var(--ac-d)}
+.modal .foot{border-top:1px solid var(--ln)}
+a{color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.btn[style*="var(--ink)"]{background:#fff!important;color:var(--ac-d);border:1px solid var(--gold-lo);box-shadow:none}
+.by{text-align:center;font-size:12px;letter-spacing:.5px;color:var(--mu);margin:34px 0 0;padding-top:16px;border-top:1px solid var(--ln)}
+.by a{color:var(--ac-d);font-weight:700;text-decoration:none}
+.by a:hover{text-decoration:underline}

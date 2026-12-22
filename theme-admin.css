@@ -1,0 +1,28 @@
+/* Naama Versano — the owner's management app. Same black-and-gold identity as her booking page, all light:
+   a champagne masthead with her emblem, gold for actions. */
+:root{
+  --bg:#fdfaf2; --card:#ffffff; --ink:#15110b; --mu:#7b705b; --ln:#e6d9b8;
+  --ac:#b98f2c; --ac-d:#7c5c10; --soft:#f3e9cc;
+  --gold-grad:linear-gradient(135deg,#f4e2a6 0%,#d8b45a 45%,#a47a1f 100%);
+  --display:"Bellefair","Frank Ruhl Libre",serif; --body:"Assistant",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+body{font-family:var(--body)}
+header{display:flex;align-items:center;gap:14px;margin:0 -14px;padding:18px 18px 16px;background:linear-gradient(135deg,#fbf1d2 0%,#f3e2ac 100%);border-bottom:1px solid #d9c07a}
+header img{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px #c9a548}
+header div{min-width:0}
+header b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;color:#6f530f}
+header span{color:#8a7447;font-size:13px;letter-spacing:1.5px}
+.tabs{margin-top:0;padding-block:10px;border-bottom:1px solid var(--ln)}
+.tab{border:1px solid var(--ln);border-radius:8px;font-weight:600}
+.tab.on{background:var(--gold-grad);border-color:#c9a548;color:#2a2318}
+.card{border:1px solid var(--ln);border-radius:12px;box-shadow:0 1px 0 rgba(164,122,31,.08)}
+.card h2{font-family:var(--display);font-weight:400;font-size:22px}
+input,select,textarea{border:1px solid var(--ln);border-radius:8px}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(216,180,90,.2)}
+.sw input:checked+i{background:#b98f2c}
+.btn{background:var(--gold-grad);color:#17120a;border-radius:10px}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d9c48d}
+.btn.del{background:none;color:var(--bad)}
+.btn.sm{border-radius:8px}
+.bar{background:rgba(247,243,234,.95)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}

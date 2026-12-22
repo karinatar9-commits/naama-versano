@@ -1,0 +1,6 @@
+:root{--bg:#fcf4f0;--ln:#f1dcd1;--ac:#c08a6e;--ac-d:#99593d;--soft:#f9e9e1;--gold-grad:linear-gradient(135deg,#f6dccd 0%,#dfae95 50%,#bd7d60 100%);--display:"David Libre","Frank Ruhl Libre",serif}
+header{background:linear-gradient(135deg,#fbe9df 0%,#f1cdbb 100%);border-bottom:1px solid #e6c1ae}
+header img{box-shadow:0 0 0 2px #fff,0 0 0 3px #cf9c82}
+header b{color:#8a4d33;font-weight:500}header span{color:#9a7f74}
+.tab,.card,.btn{border-radius:18px}.tab.on{border-color:#cf9c82}.btn.ghost{border-color:#e6c1ae}
+.sw input:checked+i{background:#c08a6e}.card h2{font-weight:500}.bar{background:rgba(252,244,240,.95)}

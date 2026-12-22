@@ -1,0 +1,27 @@
+/* Option 2 — "Rose gold": soft blush background, rose-gold accents, round friendly shapes. Loaded after theme-client.css. */
+:root{
+  --bg:#fcf4f0; --card:#ffffff; --ink:#3a2a25; --mu:#9a7f74; --ln:#f1dcd1;
+  --ac:#c08a6e; --ac-d:#99593d; --gold:#cf9c82; --gold-hi:#99593d; --gold-lo:#e6c1ae; --soft:#f9e9e1;
+  --r:22px; --gold-grad:linear-gradient(135deg,#f6dccd 0%,#dfae95 50%,#bd7d60 100%);
+  --display:"David Libre","Frank Ruhl Libre",serif;
+}
+body{background:radial-gradient(120% 460px at 50% -120px,#f7ddd0 0%,rgba(247,221,208,0) 72%),var(--bg);background-repeat:no-repeat}
+.brand{box-shadow:0 0 0 6px #fcf4f0,0 0 0 7px #e6c1ae,0 16px 36px rgba(170,100,70,.22)}
+.logo{font-weight:500;font-size:40px;background:linear-gradient(135deg,#b9795c,#8a4d33 55%,#cf9c82);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-weight:500;font-size:28px}
+.day b{font-weight:500}
+.steps i{width:10px;height:10px;border-radius:50%}
+.svc{border-radius:22px;border-inline-start:1px solid var(--ln);padding:18px 20px;box-shadow:0 6px 18px rgba(170,100,70,.07)}
+.svc:hover,.svc:focus-visible{background:#fffaf7}
+.cat{justify-content:center;letter-spacing:4px}
+.cat::before{content:"";flex:1;height:1px;background:linear-gradient(270deg,var(--ln),transparent)}
+.day{border-radius:20px}
+.day.on,.time.on,.paybtn.on{color:#3a2a25}
+.day.on small,.day.on u{color:#6b3f2c}
+.btn{border-radius:999px;color:#3a2a25;box-shadow:0 6px 18px rgba(170,100,70,.22)}
+.btn.ghost,.btn[style*="var(--ink)"]{border-radius:999px}
+input[type=text],input[type=tel]{border-radius:18px}
+input:focus{box-shadow:0 0 0 3px rgba(207,156,130,.25)}
+.bar{background:rgba(252,244,240,.94)}
+.done{color:#3a2a25;box-shadow:0 0 0 6px #fcf4f0,0 0 0 7px #e6c1ae}
+.sum,.chosen{border-radius:22px}

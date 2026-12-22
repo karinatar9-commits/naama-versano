@@ -1,0 +1,35 @@
+/* Option 3 — "Black, white and gold": a black masthead that her emblem melts into, a clean white page, sharp edges. */
+:root{
+  --bg:#ffffff; --card:#ffffff; --ink:#141210; --mu:#6f6a62; --ln:#e7e2d6;
+  --ac:#b8922f; --ac-d:#8a6a14; --gold:#c9a548; --gold-hi:#8a6a14; --gold-lo:#c9a548; --soft:#f6f3ea;
+  --r:6px; --gold-grad:linear-gradient(135deg,#f4e2a6 0%,#d8b45a 50%,#b48a26 100%);
+  --display:"Rubik","Heebo",system-ui,sans-serif;
+}
+body{background:var(--bg)}
+header{margin:0 -16px 18px;padding:34px 16px 26px;background:radial-gradient(90% 120% at 50% 0%,#33270f 0%,rgba(51,39,15,0) 70%),#0f0d0a}
+.brand{width:128px;height:128px;box-shadow:0 0 0 1px #6b5524,0 14px 40px rgba(0,0,0,.5)}
+.logo{font-weight:500;font-size:34px;letter-spacing:2px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{color:#b9ad92;-webkit-text-fill-color:#b9ad92}
+.addr{color:#9c917a}
+h1{font-weight:700;font-size:25px;letter-spacing:-.2px}
+.day b{font-weight:700;font-size:23px}
+.steps{justify-content:flex-start}
+.steps i{width:auto;flex:1;height:3px}
+.steps i.on{background:#141210}
+.cat{color:#141210;font-weight:800;letter-spacing:2px}
+.cat::after{background:#141210;height:2px;opacity:.9}
+.svc{border-radius:6px;border:1px solid var(--ln);border-inline-start:4px solid var(--gold);box-shadow:none}
+.svc:hover,.svc:focus-visible{background:#fbf9f3;border-color:#141210}
+.day{border-radius:6px}
+.day.on{background:#141210;border-color:#141210;color:#f4e2a6}
+.day.on small,.day.on u{color:#d8c690}
+.time{border-radius:6px}
+.time.on{background:#141210;border-color:#141210;color:#f4e2a6}
+.btn{background:#141210;color:#f4e2a6;border-radius:6px;box-shadow:none;letter-spacing:.6px}
+.btn.ghost,.btn[style*="var(--ink)"]{border-radius:6px;border-color:#141210;color:#141210}
+.btn.wa{color:#fff}
+.bar{background:rgba(255,255,255,.95)}
+input[type=text],input[type=tel]{border-radius:6px}
+.done{box-shadow:0 0 0 6px #fff,0 0 0 7px #c9a548}
+.sum,.chosen{border-radius:6px}
+.paybtn.on{background:#141210;color:#f4e2a6}
