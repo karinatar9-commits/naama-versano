@@ -145,7 +145,7 @@ const st={cfg:null,svc:null,days:[],date:'',time:'',name:'',phone:'',busy:false,
 try{st.name=localStorage.getItem('bk_name')||'';st.phone=localStorage.getItem('bk_phone')||''}catch(e){}
 function setBar(html){ if(html){barin.innerHTML=html;bar.hidden=false}else{bar.hidden=true;barin.innerHTML=''} }
 function steps(n){return `<div class="steps" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
-const durTxt=m=>m<60?`${m} דק׳`:m%60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} שעות`:m===60?'שעה':m===120?'שעתיים':`${m/60} שעות`;
+const durTxt=m=>m<60?`${m} דק׳`:m%60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} שעות`:m===60?'1 שעה':`${m/60} שעות`;
 const dParts=d=>{const [y,m,dd]=d.split('-').map(Number);return{y,m,d:dd,wd:new Date(Date.UTC(y,m-1,dd)).getUTCDay()}};
 const waBtn=(text,label)=>st.cfg&&st.cfg.whatsapp?`<a class="btn wa" href="https://wa.me/${st.cfg.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${label}</a>`:'';
 
