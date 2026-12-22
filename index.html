@@ -298,7 +298,7 @@ const gdate=iso=>new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3
 function calLinks(b){
   const title=`${b.service} · נעמה ורסנו`, loc=st.cfg?.address||'';
   const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gdate(b.start)}/${gdate(b.end)}&location=${encodeURIComponent(loc)}`;
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//נעמה ורסנו//Booking//HE','BEGIN:VEVENT',`UID:${(b.token||Date.now())}@booking`,`DTSTAMP:${gdate(new Date().toISOString())}`,`DTSTART:${gdate(b.start)}`,`DTEND:${gdate(b.end)}`,`SUMMARY:${title}`,`LOCATION:${loc.replace(/,/g,'\\,')}`,'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY','DESCRIPTION:בעוד יומיים: תור ב-נעמה ורסנו. ביטול רק עד 24 שעות לפני','END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:תור ב-נעמה ורסנו','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//נעמה ורסנו//Booking//HE','BEGIN:VEVENT',`UID:${(b.token||Date.now())}@booking`,`DTSTAMP:${gdate(new Date().toISOString())}`,`DTSTART:${gdate(b.start)}`,`DTEND:${gdate(b.end)}`,`SUMMARY:${title}`,`LOCATION:${loc.replace(/,/g,'\\,')}`,'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY',`DESCRIPTION:בעוד יומיים: תור אצל נעמה ורסנו. ביטול אפשרי עד ${st.cfg?.cancel_hours||24} שעות לפני התור`,'END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:תור אצל נעמה ורסנו','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   return {g,ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)};
 }
 // treatment instructions (e.g. before a spray tan): text by line, sections as headings, the clinic's image to open
