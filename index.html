@@ -117,18 +117,18 @@ async function autoRemind(token){
     const reg=await navigator.serviceWorker.ready;const key=(st.cfg&&st.cfg.vapid)||(await call({mode:'config'})).vapid;
     const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
     await call({mode:'subscribe',token,sub:sub.toJSON()});
-    if(btn){btn.disabled=true;btn.textContent='🔔 התזכורות פעילות ✓'} if(note) note.textContent='תקבלי תזכורת יומיים לפני (עם אישור הגעה) ובבוקר של התור.';
+    if(btn){btn.disabled=true;btn.textContent='🔔 התזכורות פעילות ✓'} if(note) note.textContent=`תקבלי תזכורת ${leadTxt()} לפני (עם אישור הגעה) ובבוקר של התור.`;
   }catch(e){}
 }
 async function remindMe(token,btn,note){
-  if(!canPush()){note.innerHTML=IOS?'באייפון התזכורות עובדות דרך היומן: לחצי "הוספה ליומן באייפון" — יש בו תזכורת יומיים לפני ושעתיים לפני.':'הדפדפן הזה לא תומך בהתראות. אפשר להוסיף את התור ליומן.';btn.remove();return}
+  if(!canPush()){note.innerHTML=IOS?`באייפון התזכורות עובדות דרך היומן: לחצי "הוספה ליומן באייפון" — יש בו תזכורת ${leadTxt()} לפני ו-2 שעות לפני.`:'הדפדפן הזה לא תומך בהתראות. אפשר להוסיף את התור ליומן.';btn.remove();return}
   btn.disabled=true;btn.textContent='רגע…';
   try{
     if(await Notification.requestPermission()!=='granted'){note.textContent='ההתראות לא אושרו. אפשר לאשר בהגדרות הדפדפן ולנסות שוב.';btn.disabled=false;btn.textContent='🔔 לקבל תזכורות לתור';return}
     const reg=await navigator.serviceWorker.ready;const key=(st.cfg&&st.cfg.vapid)||(await call({mode:'config'})).vapid;
     const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
     await call({mode:'subscribe',token,sub:sub.toJSON()});
-    btn.textContent='🔔 התזכורות פעילות ✓';note.textContent='נשלח לך תזכורת יומיים לפני (עם אישור הגעה) ובבוקר של התור.'
+    btn.textContent='🔔 התזכורות פעילות ✓';note.textContent=`נשלח לך תזכורת ${leadTxt()} לפני (עם אישור הגעה) ובבוקר של התור.`
   }catch(e){btn.disabled=false;btn.textContent='🔔 לקבל תזכורות לתור';note.textContent='לא הצלחנו להפעיל תזכורות. נסי שוב.'}
 }
 const $=s=>document.querySelector(s), app=$('#app'), bar=$('#bar'), barin=$('#barin');
@@ -146,6 +146,7 @@ try{st.name=localStorage.getItem('bk_name')||'';st.phone=localStorage.getItem('b
 function setBar(html){ if(html){barin.innerHTML=html;bar.hidden=false}else{bar.hidden=true;barin.innerHTML=''} }
 function steps(n){return `<div class="steps" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
 const durTxt=m=>m<60?`${m} דק׳`:m%60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} שעות`:m===60?'1 שעה':`${m/60} שעות`;
+const leadDays=()=>Math.max(1,Math.round(((st.cfg?.cancel_hours??24)+24)/24)), leadTxt=()=>{const n=leadDays();return n===1?'יום':n===2?'יומיים':`${n} ימים`};
 const dParts=d=>{const [y,m,dd]=d.split('-').map(Number);return{y,m,d:dd,wd:new Date(Date.UTC(y,m-1,dd)).getUTCDay()}};
 const waBtn=(text,label)=>st.cfg&&st.cfg.whatsapp?`<a class="btn wa" href="https://wa.me/${st.cfg.whatsapp}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${label}</a>`:'';
 
@@ -298,7 +299,7 @@ const gdate=iso=>new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3
 function calLinks(b){
   const title=`${b.service} · נעמה ורסנו`, loc=st.cfg?.address||'';
   const g=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${gdate(b.start)}/${gdate(b.end)}&location=${encodeURIComponent(loc)}`;
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//נעמה ורסנו//Booking//HE','BEGIN:VEVENT',`UID:${(b.token||Date.now())}@booking`,`DTSTAMP:${gdate(new Date().toISOString())}`,`DTSTART:${gdate(b.start)}`,`DTEND:${gdate(b.end)}`,`SUMMARY:${title}`,`LOCATION:${loc.replace(/,/g,'\\,')}`,'BEGIN:VALARM','TRIGGER:-P2D','ACTION:DISPLAY',`DESCRIPTION:בעוד יומיים: תור אצל נעמה ורסנו. ביטול אפשרי עד ${st.cfg?.cancel_hours||24} שעות לפני התור`,'END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:תור אצל נעמה ורסנו','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//נעמה ורסנו//Booking//HE','BEGIN:VEVENT',`UID:${(b.token||Date.now())}@booking`,`DTSTAMP:${gdate(new Date().toISOString())}`,`DTSTART:${gdate(b.start)}`,`DTEND:${gdate(b.end)}`,`SUMMARY:${title}`,`LOCATION:${loc.replace(/,/g,'\\,')}`,'BEGIN:VALARM',`TRIGGER:-P${leadDays()}D`,'ACTION:DISPLAY',`DESCRIPTION:בעוד ${leadTxt()}: תור אצל נעמה ורסנו. ביטול אפשרי עד ${st.cfg?.cancel_hours||24} שעות לפני התור`,'END:VALARM','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:תור אצל נעמה ורסנו','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   return {g,ics:'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics)};
 }
 // treatment instructions (e.g. before a spray tan): text by line, sections as headings, the clinic's image to open
@@ -315,7 +316,7 @@ function viewDone(b){
   ${prepBox(st.svc&&st.svc.prep,st.svc&&st.svc.prep_img,true)}
   <a class="btn" href="${l.g}" target="_blank" rel="noopener">הוספה ליומן גוגל</a>
   <a class="btn ghost" href="${l.ics}" download="booking.ics">הוספה ליומן באייפון</a>
-  <button class="btn" id="rmd" style="background:var(--ink)">🔔 לקבל תזכורות לתור</button><p class="note" id="rmdn" style="margin-top:6px">תזכורת יומיים לפני עם אישור הגעה, ותזכורת בבוקר של התור.</p>
+  <button class="btn" id="rmd" style="background:var(--ink)">🔔 לקבל תזכורות לתור</button><p class="note" id="rmdn" style="margin-top:6px">תזכורת ${leadTxt()} לפני עם אישור הגעה, ותזכורת בבוקר של התור.</p>
   ${b.deposit?`<p class="note">נעמה תאשר שהמקדמה של ${b.deposit.amount} ₪ התקבלה.</p>`:''}<p class="note">${b.wa_sent?'שלחנו לך אישור בווצאפ. ':''}צריך לבטל? נכנסים שוב לאתר מהטלפון הזה, ובראש הדף מופיע "התורים שלך" עם כפתור ביטול (עד ${st.cfg.cancel_hours} שעות לפני התור).${b.deposit?' ביטול מאוחר יותר — המקדמה לא מוחזרת.':''}</p>
   <button class="link" id="again" style="display:block;margin:0 auto">קביעת תור נוסף</button>`;
   $('#rmd').onclick=()=>remindMe(b.token,$('#rmd'),$('#rmdn'));
