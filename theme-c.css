@@ -33,3 +33,5 @@ input[type=text],input[type=tel]{border-radius:6px}
 .done{box-shadow:0 0 0 6px #fff,0 0 0 7px #c9a548}
 .sum,.chosen{border-radius:6px}
 .paybtn.on{background:#141210;color:#f4e2a6}
+
+.by .by-cta{display:inline-block;margin-top:8px;font-weight:600;font-size:13px;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}

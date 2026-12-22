@@ -73,3 +73,5 @@ a{color:var(--gold-hi)}
 .by{text-align:center;font-size:12px;letter-spacing:.5px;color:var(--mu);margin:34px 0 0;padding-top:16px;border-top:1px solid var(--ln)}
 .by a{color:var(--ac-d);font-weight:700;text-decoration:none}
 .by a:hover{text-decoration:underline}
+
+.by .by-cta{display:inline-block;margin-top:8px;font-weight:600;font-size:13px;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
