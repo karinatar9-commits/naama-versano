@@ -5,7 +5,7 @@
   --ac:#c19a3b; --ac-d:#8f6c17; --gold:#c9a548; --gold-hi:#8f6c17; --gold-lo:#d9c07a; --soft:#f8efd6;
   --ok:#3f7d55; --bad:#b2452f; --r:12px;
   --gold-grad:linear-gradient(135deg,#f6e7b4 0%,#dfc06a 50%,#c39a3a 100%);
-  --display:"Bellefair","Frank Ruhl Libre",serif; --body:"Assistant",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --display:"Bellefair","Frank Ruhl Libre",serif; --body:Heebo,"Assistant",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   color-scheme:light;
 }
 html{background:var(--bg)}
@@ -20,20 +20,20 @@ header{padding:34px 4px 22px}
 .steps{gap:8px;margin:2px 0 22px;justify-content:center}
 .steps i{flex:none;width:34px;height:2px;border-radius:0;background:var(--ln)}
 .steps i.on{background:var(--gold-grad)}
-h1{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.15;color:var(--ink);text-wrap:balance}
+h1{font-family:var(--body);font-weight:800;font-size:24px;line-height:1.25;color:var(--ink);text-wrap:balance}
 .sub{color:var(--mu);font-size:15px}
-.cat{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:3px;color:var(--ac-d);margin:26px 2px 10px}
+.cat{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--ac-d);margin:26px 2px 10px}
 .cat::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ln),transparent)}
 .svc{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:17px 16px;margin-bottom:8px;border-inline-start:3px solid var(--gold);box-shadow:0 1px 0 rgba(160,120,30,.06)}
 .svc:hover,.svc:focus-visible{border-color:var(--gold);background:#fffdf6}
-.svc b{font-size:18px;font-weight:700;color:var(--ink)}
-.svc span{color:var(--mu)}
-.svc em{color:var(--ac-d)}
+.svc b{font-size:17px;font-weight:700;color:var(--ink)}
+.svc span{color:var(--mu);font-size:13px}
+.svc em{color:var(--ac-d);font-style:normal;font-weight:700;font-size:17px}
 .svc .arr{color:var(--gold)}
 .chosen{background:var(--soft);border:1px solid var(--ln);border-radius:var(--r)}
 .link,.tlink{color:var(--gold-hi)}
 .day{background:var(--card);border:1px solid var(--ln);border-radius:10px;width:64px;padding:11px 0}
-.day b{font-family:var(--display);font-weight:400;font-size:26px}
+.day b{font-family:var(--body);font-weight:800;font-size:22px}
 .day.on{background:var(--gold-grad);border-color:var(--gold);color:#2a2318}
 .day.on small,.day.on u{color:#5a4514}
 .part{color:var(--mu);letter-spacing:1px}
@@ -65,7 +65,7 @@ input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,165,72,.2)}
 .chk input{accent-color:var(--gold)}
 .modal{background:rgba(42,35,24,.4)}
 .modal .sheet{background:#fff;border-radius:16px 16px 0 0}
-.modal .body h2{font-family:var(--display);font-weight:400;font-size:24px;color:var(--ac-d)}
+.modal .body h2{font-family:var(--body);font-weight:800;font-size:20px;color:var(--ac-d)}
 .modal .foot{border-top:1px solid var(--ln)}
 a{color:var(--gold-hi)}
 :focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
